@@ -2,104 +2,164 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>For My Valentine ❤️</title>
+<title>My Valentine ❤️</title>
+
 <style>
-    body {
-        margin: 0;
-        padding: 0;
-        height: 100vh;
-        background: linear-gradient(135deg, #ff758c, #ff7eb3);
-        font-family: 'Segoe UI', sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-    }
+* {
+    box-sizing: border-box;
+}
 
-    .card {
-        background: rgba(255,255,255,0.15);
-        backdrop-filter: blur(10px);
-        border-radius: 20px;
-        padding: 40px;
-        text-align: center;
-        color: white;
-        width: 350px;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        animation: fadeIn 2s ease;
-    }
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
 
-    h1 {
-        margin-bottom: 10px;
-        font-size: 32px;
-    }
+/* Card */
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 40px;
+    width: 360px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+    animation: popIn 1.5s ease;
+}
 
-    p {
-        font-size: 16px;
-        line-height: 1.6;
-        margin-bottom: 25px;
-    }
+h1 {
+    margin-bottom: 15px;
+    font-size: 32px;
+}
 
-    button {
-        background: white;
-        color: #ff4d6d;
-        border: none;
-        padding: 12px 25px;
-        font-size: 16px;
-        border-radius: 25px;
-        cursor: pointer;
-        transition: 0.3s;
-    }
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
 
-    button:hover {
-        background: #ff4d6d;
-        color: white;
-    }
+/* Buttons */
+button {
+    padding: 12px 26px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
 
-    .hidden {
-        display: none;
-    }
+.main-btn {
+    background: white;
+    color: #ff4d6d;
+}
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: scale(0.9); }
-        to { opacity: 1; transform: scale(1); }
-    }
+.main-btn:hover {
+    transform: scale(1.1);
+    background: #ff4d6d;
+    color: white;
+}
 
-    .heart {
-        position: absolute;
-        color: rgba(255,255,255,0.6);
-        font-size: 20px;
-        animation: float 6s linear infinite;
-    }
+/* Yes / No buttons */
+.options {
+    display: none;
+    justify-content: center;
+    gap: 15px;
+}
 
-    @keyframes float {
-        0% { transform: translateY(100vh); opacity: 0; }
-        50% { opacity: 1; }
-        100% { transform: translateY(-10vh); opacity: 0; }
-    }
+.yes {
+    background: #4CAF50;
+    color: white;
+}
+
+.yes:hover {
+    transform: scale(1.15);
+}
+
+.no {
+    background: #ff4d6d;
+    color: white;
+    position: relative;
+}
+
+/* Animations */
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.6); }
+    70% { box-shadow: 0 0 0 15px rgba(255,255,255,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.6);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
 </style>
 </head>
+
 <body>
 
 <div class="card">
     <h1>Happy Valentine’s Day ❤️</h1>
-    <p id="text">
-        Tum meri zindagi ka woh hissa ho  
-        jo har din ko khoobsurat bana deta hai.
+
+    <p id="message">
+        You are the reason my ordinary days feel special,  
+        and my silence feels understood.
     </p>
-    <button onclick="showLove()">Tap Here 💌</button>
+
+    <button class="main-btn" onclick="nextStep()">Tap Here 💌</button>
+
+    <div class="options" id="options">
+        <button class="yes" onclick="yesClick()">Yes 💖</button>
+        <button class="no" onmouseover="moveNo()">No 🙈</button>
+    </div>
 </div>
 
 <script>
-function showLove() {
-    document.getElementById("text").innerHTML =
-    "Tumhari muskurahat meri sab se badi kamzori hai 💖<br><br>" +
-    "Main wada karta hoon ke tumhari respect, khushi aur dreams<br>" +
-    "hamesha meri priority rahen gi.<br><br>" +
-    "Will you be my Valentine? 🌹";
+function nextStep() {
+    document.getElementById("message").innerHTML =
+        "I promise to respect you, support your dreams, and choose you<br>" +
+        "not just today, but every day that follows.<br><br>" +
+        "<b>Will you be my Valentine?</b>";
+    document.querySelector(".main-btn").style.display = "none";
+    document.getElementById("options").style.display = "flex";
 }
 
-// floating hearts
-for (let i = 0; i < 25; i++) {
+function yesClick() {
+    document.getElementById("message").innerHTML =
+        "You just made my heart the happiest place on earth 💕<br><br>" +
+        "Happy Valentine’s Day, my love 🌹";
+    document.getElementById("options").style.display = "none";
+}
+
+function moveNo() {
+    const noBtn = document.querySelector(".no");
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+/* hearts */
+for (let i = 0; i < 30; i++) {
     let heart = document.createElement("div");
     heart.className = "heart";
     heart.innerHTML = "❤";
